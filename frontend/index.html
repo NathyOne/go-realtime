@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <h1>Real-time go apps</h1>
+        <p id="disp"></p>
+        
+</body>
+    <script>
+        let es   = new EventSource("http://localhost:9000/chat")
+
+        var doc = document.getElementById("disp")
+
+        es.onmessage = (event)=>{
+            doc.innerHTML+=event.data +' '
+        }
+
+    </script>
+
+</html>
